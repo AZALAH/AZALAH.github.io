@@ -14,7 +14,7 @@ b0 = html.index('<body'); b0 = html.index('>', b0) + 1
 s0 = html.index('<script', b0)
 body = html[b0:s0]
 js = html[html.index('>', html.rindex('<script')) + 1:html.rindex('</script>')]
-scenes = '\n'.join(open(os.path.join(SITE, 'assets', f), encoding='utf-8').read() for f in ('scenes.js', 'people.js'))
+scenes = '\n'.join(open(os.path.join(SITE, 'assets', f), encoding='utf-8').read() for f in ('scenes.js', 'people.js', 'crowd.js', 'sound.js'))
 
 # handheld-only changes to the gallery code; each must match exactly once
 PATCHES = [

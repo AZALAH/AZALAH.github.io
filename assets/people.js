@@ -150,20 +150,33 @@ function front(P,q,back){const b=body(P),S=ramp(P.skin),PN=ramp(P.pants),SH=ramp
   if(!armsBehind&&!(q.over))arms();
   const s0=[DXX,DYY];headFront(P,{...q,hx:q.hdx||0,hy:q.hdy||0},back);[DXX,DYY]=s0;
   if(q.over)arms();DXX=DYY=0;return hd}
-/* bend: the upper body tips toward the viewer */
-function bow(P,b){const B=body(P),S=ramp(P.skin),PN=ramp(P.pants),SH=ramp(P.shoe),C=ramp(P.coat),hip=-B.leg-1,H=ramp(P.hair,1),dy=Math.round(b*13);
-  [-3,3].forEach((x,i)=>{cap(x*.86,hip+1,3.2,x,-3,2.2,PN,{sep:i});shoeFront(x,0,SH)});const q={A:[.06,.05,.06,.05],face:b<.55};
-  DYY=0;rows(-36+dy,hip+3,t=>{const k=mix(B.sh,B.hip+.6,t);return[-k,k]},C,{b:.1+b*.2});if(b<.6){DYY=dy;torsoFront(P,{...B,leg:B.leg+dy},q,false);DYY=0}
-  cap(-B.sh,-33+dy,2.5,-3,-24+dy*.7,2.1,C,{sep:1});cap(-3,-24+dy*.7,2.1,2,-25+dy*.7,1.9,C,{sep:1});hand(3,-25+dy*.7,S);cap(B.sh,-33+dy,2.5,B.sh+1+b*3,-24+dy*.5,2.1,C,{sep:1});hand(B.sh+1+b*4,-18+dy*.4,S);
-  DYY=dy+Math.round(b*4);headFront(P,q,false);if(b>.5){ell(0,-45,7.2,7,H,{y1:Math.round(mix(-47,-39,(b-.5)*2))})}DYY=0}
+/* a stage bow, seen from the house. The torso is drawn once and foreshortened by the real angle, the head pitches
+   forward with it and the hair rolls over the face a row at a time, so no part of it switches on or off */
+function bow(P,b){const B=body(P),S=ramp(P.skin),PN=ramp(P.pants),SH=ramp(P.shoe),SL=ramp(P.style==='casual'?P.coat:P.sleeve),hip=-B.leg-1,H=ramp(P.hair,1),an=b*1.1,cs=Math.cos(an),sn=Math.sin(an);
+  DXX=DYY=0;torsoFront(P,B,{A:[0,0,0,0]},false);apronFront(P,B,0);const T=px.slice();px.fill(0);
+  [-3,3].forEach((x,i)=>{cap(x*.86,hip+1,3.2,x,-3,2.2,PN,{sep:i});shoeFront(x,0,SH)});
+  const top=-38,low=hip+4,len=low-top,sy=low-len*cs-sn*2,y0=Math.round(sy),grow=1+sn*.1;
+  /* arm folded behind the back shows only as a sleeve edge */
+  cap(-B.sh*grow+.4,sy+5*cs+1,2.4,-B.sh*grow-1.6,mix(sy+13,low-3,sn),2.1,SL);
+  for(let y=y0;y<=low;y++){const v=(y-y0)/Math.max(1,low-y0),Y=Math.max(sn>.3?-35:-99,Math.round(top+v*len)),w=mix(grow,1,v);for(let x=-14;x<=14;x++){const X=Math.round(x/w),i=((Y+OY)*BW+X+OX)*4;if(T[i+3])put(x,y,[T[i]*(1-sn*.1*v),T[i+1]*(1-sn*.12*v),T[i+2]*(1-sn*.08*v)])}}
+  /* the other arm crosses the waist */
+  const ax=B.sh*grow-.4,ay=sy+5*cs+1,ex=B.sh+2.6,ey=mix(ay+8.5,low-5,sn*.7),hx=mix(B.sh+2,-2.5,Math.min(1,b*1.7)),hy=mix(ay+15.5,mix(ey,low-7,.6),Math.min(1,b*1.7));line2(ax,ay,2.4,ex,ey,2.2,hx,hy,1.8,SL);cap(ax,ay,2.5,ex,ey,2.2,SL);cap(ex,ey,2.2,mix(ex,hx,.84),mix(ey,hy,.84),1.9,SL);if(P.style==='suit')ell(mix(ex,hx,.88),mix(ey,hy,.88),1.7,1.7,ramp(P.shirt,1));hand(hx,hy,S);
+  /* head */
+  const hy0=sy-top+sn*sn*7.5;DYY=Math.round(hy0);const f=Math.round(sn*5);headFront(P,{face:sn<.52,ed:Math.min(2,f),blink:b>.35?1:0,mouth:b>.35?0:1,hs:0},false);
+  if(b>.04){const y1=Math.round(mix(-48,-33,Math.min(1,sn*1.16)));ell(0,-45.4+sn*2.6,7.1,7.2+sn*.6,H,{y1,b:.04});if(sn<.62)for(let i=-5;i<=5;i++){const e=y1+(((i*7)%3+3)%3)-1;if(Math.abs(i)<5.6-Math.max(0,(e+41)*.55))put(i,e,H[1])}if(sn>.35){dot(1,-48+sn*3,H[3]);dot(-1,-47+sn*3,H[1]);dot(0,-46+sn*3,H[3]);dot(1,-45+sn*3,H[1])}}
+  DXX=DYY=0}
 
 /* ---- cache ---- */
 const C=new Map();let ids=0;const IDS=new WeakMap();const pid=P=>{let i=IDS.get(P);if(!i){i=++ids;IDS.set(P,i)}return i};
-function bake(){outline();const c=document.createElement('canvas');c.width=BW;c.height=BH;c.getContext('2d').putImageData(im,0,0);const m=document.createElement('canvas');m.width=BW;m.height=BH;const g=m.getContext('2d');g.drawImage(c,0,0);g.globalCompositeOperation='source-in';g.fillStyle='rgb(0,0,255)';g.fillRect(0,0,BW,BH);
-  const k=document.createElement('canvas');k.width=BW;k.height=BH;const h=k.getContext('2d');h.drawImage(c,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#000';h.fillRect(0,0,BW,BH);return{c,m,k}}
+function bake(e){outline();const c=e?e.c:document.createElement('canvas');c.width=BW;c.height=BH;c.getContext('2d').putImageData(im,0,0);const m=e?e.m:document.createElement('canvas');m.width=BW;m.height=BH;const g=m.getContext('2d');g.drawImage(c,0,0);g.globalCompositeOperation='source-in';g.fillStyle='rgb(0,0,255)';g.fillRect(0,0,BW,BH);
+  const k=e?e.k:document.createElement('canvas');k.width=BW;k.height=BH;const h=k.getContext('2d');h.drawImage(c,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#000';h.fillRect(0,0,BW,BH);return{c,m,k}}
 const R2=v=>Math.round(v*5)/5,Q=v=>Math.round(v*10)/10;
+/* a pose that is new every frame (playing, bowing) keeps one canvas of its own instead of filling the cache */
+const LV=new WeakMap();function live(P,kind,q){let e=LV.get(P);px.fill(0);DXX=DYY=0;const hd=kind==='side'?side(P,q):kind==='bow'?bow(P,q.b):front(P,q,kind==='back');e=bake(e);e.hand=hd;LV.set(P,e);return e}
 function get(P,kind,q){const key=pid(P)+kind+JSON.stringify(q);let e=C.get(key);if(e){C.delete(key);C.set(key,e);return e}
   if(C.size>560){let n=0;for(const k of C.keys()){C.delete(k);if(++n>180)break}}
   px.fill(0);DXX=DYY=0;const hd=kind==='side'?side(P,q):kind==='bow'?bow(P,q.b):front(P,q,kind==='back');e=bake();e.hand=hd;C.set(key,e);return e}
-window.AZPeople={get,ox:OX,oy:OY,w:BW,h:BH,ramp,body,q:Q,q2:R2,size:()=>C.size,forget(P){IDS.delete(P);delete P.__b}};
+/* draw anything with the same brushes and outline, straight onto another canvas */
+function paint(g,fn){px.fill(0);DXX=DYY=0;fn({cap,ell,box,dot,put,has,ramp,rows});outline();g.putImageData(im,0,0)}
+window.AZPeople={get,live,paint,ox:OX,oy:OY,w:BW,h:BH,ramp,body,q:Q,q2:R2,size:()=>C.size,forget(P){IDS.delete(P);delete P.__b}};
 })();
