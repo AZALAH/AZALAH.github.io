@@ -14,9 +14,12 @@ Live at **https://azalah.github.io**
 `gallery.html` is a walkable pixel-art museum of my work, built on a plain 2D canvas. It plays like a small game:
 - Keyboard, touch and controller support
 - A pause menu with a journal, settings and a controls screen
-- 21 achievements, an objective tracker and a save that picks up where you left off
+- 28 achievements, an objective tracker and a save that picks up where you left off
 - A café, an elevator and a cat
 - A piano with 12 pieces and a falling-note performance mode with scores and ranks
+- Per-pixel lighting, reflections, light beams and bloom in WebGL2, with a plain 2D fallback
+- Characters posed from a skeleton and shaded into real sprite frames at runtime
+- The Ocarina Theater: a stage, a full house and an instrument you play from the keyboard
 - A fourth floor of animated landscapes you can step into, each with a postcard to find
 
 ## Desktop launcher
@@ -32,6 +35,9 @@ After changing the site, run `node tools/make-manifest.js "What changed"` so ins
 
 ## Credits
 - Music: "Lofi Chill Vlog Beats" by alex-morgan (Pixabay)
+- Small props on tables and shelves: [DogSprite](https://github.com/systemcrash92/DogSprite), MIT License, Copyright (c) its author. Licence text in `assets/dogsprite-LICENSE.txt`.
+- The lighting approach (flat colour art, computed light, one light texel per art pixel) follows the written method in [pixelcore](https://github.com/xikhar/pixelcore) (MIT). The renderer in `assets/gfx.js` is my own code.
+- Ocarina song sheets are public-domain or traditional melodies.
 - Piano pieces are public-domain compositions. Scores from the Mutopia Project (Für Elise, Gymnopédie No. 1, The Entertainer, Rondo alla Turca, Ode to Joy, Eine kleine Nachtmusik, In the Hall of the Mountain King; Piano Sonata No. 16 by A. Sierra, CC BY-SA 3.0).
 - The Blue Danube is a piano reduction of the MEI score encoding by the Signature Sound Vienna project (mdw – University of Music and Performing Arts Vienna), CC BY 4.0.
 - Symphony No. 40 is a piano reduction built from the note table in DanChitwood/MozartPCA.

@@ -14,11 +14,11 @@ b0 = html.index('<body'); b0 = html.index('>', b0) + 1
 s0 = html.index('<script', b0)
 body = html[b0:s0]
 js = html[html.index('>', html.rindex('<script')) + 1:html.rindex('</script>')]
-scenes = open(os.path.join(SITE, 'assets/scenes.js'), encoding='utf-8').read()
+scenes = '\n'.join(open(os.path.join(SITE, 'assets', f), encoding='utf-8').read() for f in ('scenes.js', 'people.js'))
 
 # handheld-only changes to the gallery code; each must match exactly once
 PATCHES = [
-    ("cv.width=W;cv.height=H;cv.style.width=innerWidth+'px';", "SI=1;SO=1;cv.width=W;cv.height=H;cv.style.width=innerWidth+'px';"),
+    ("cv.width=W;cv.height=H;for(const k of GFX", "SI=1;SO=1;cv.width=W;cv.height=H;for(const k of GFX"),
     ("function renderSky(){\n", "function renderSky(){if(window.azalahHandheld){const q=Math.floor(time*5);if(q===renderSky.q)return;renderSky.q=q}\n"),
     ("querySelectorAll('button:not([disabled]),a[href]')", "querySelectorAll('button:not([disabled]),a[href],input')"),
     ("if(document.fullscreenEnabled||inLauncher)add(pmBtn('Toggle fullscreen',toggleFull));", ""),
