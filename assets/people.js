@@ -24,8 +24,10 @@ function line2(x1,y1,r1,x2,y2,r2,x3,y3,r3,R){cap(x1,y1,r1,x2,y2,r2,R,{line:1});c
 function ell(cx,cy,rx,ry,R,o){o=o||{};for(let y=Math.floor(cy-ry-1);y<=Math.ceil(cy+ry);y++)for(let x=Math.floor(cx-rx-1);x<=Math.ceil(cx+rx);x++){const a=(x+.5-cx)/rx,b=(y+.5-cy)/ry;if(a*a+b*b>=1)continue;if(o.y0!==undefined&&y<o.y0||o.y1!==undefined&&y>o.y1)continue;put(x,y,R[clamp(tone(a*.95,b*.95,o.b)+(o.d||0),0,4)])}}
 /* stack of rows, for torsos and coats: fn(t) gives left and right edges */
 function rows(y0,y1,fn,R,o){o=o||{};y0=Math.round(y0);y1=Math.round(y1);for(let y=y0;y<=y1;y++){const t=(y-y0)/Math.max(1,y1-y0),[a,b]=fn(t),l=Math.round(a),r=Math.round(b);for(let x=l;x<r;x++){const n=((x+.5)-(a+b)/2)/((b-a)/2+.01);put(x,y,R[clamp(tone(n*.88,(o.v||0)-(t<.12?.5:0)+t*.18,o.b)+(o.d||0),0,4)])}}}
-function outline(dark){const src=px.slice();for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const i=(y*BW+x)*4;if(src[i+3])continue;let r=0,g=0,b=0,n=0;for(const[a,c]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+c;if(X<0||Y<0||X>=BW||Y>=BH)continue;const j=(Y*BW+X)*4;if(src[j+3]){r+=src[j];g+=src[j+1];b+=src[j+2];n++}}
-  if(n){px[i]=r/n*.30+8;px[i+1]=g/n*.24+5;px[i+2]=b/n*.30+16;px[i+3]=255}}}
+const px32=new Uint32Array(px.buffer),src=new Uint8ClampedArray(BW*BH*4),s32=new Uint32Array(src.buffer);
+function outline(){s32.set(px32);let y0=BH,y1=-1;for(let y=0;y<BH;y++){let any=0;for(let i=y*BW,e=i+BW;i<e;i++)any|=s32[i];if(any){if(y<y0)y0=y;y1=y}}
+  for(let y=Math.max(0,y0-1),ye=Math.min(BH-1,y1+1);y<=ye;y++)for(let x=0,q=y*BW;x<BW;x++,q++){if(s32[q]>>>24)continue;const a=x+1<BW&&s32[q+1]>>>24?q+1:-1,b=x>0&&s32[q-1]>>>24?q-1:-1,c=y+1<BH&&s32[q+BW]>>>24?q+BW:-1,d=y>0&&s32[q-BW]>>>24?q-BW:-1;if(a<0&&b<0&&c<0&&d<0)continue;let r=0,g=0,l=0,n=0;
+    if(a>=0){r+=src[a*4];g+=src[a*4+1];l+=src[a*4+2];n++}if(b>=0){r+=src[b*4];g+=src[b*4+1];l+=src[b*4+2];n++}if(c>=0){r+=src[c*4];g+=src[c*4+1];l+=src[c*4+2];n++}if(d>=0){r+=src[d*4];g+=src[d*4+1];l+=src[d*4+2];n++}const i=q*4;px[i]=r/n*.30+8;px[i+1]=g/n*.24+5;px[i+2]=l/n*.30+16;px[i+3]=255}}
 const hashP=P=>{let h=7;for(const c of(P.skin+P.pants+P.coat+P.hair))h=(h*31+c.charCodeAt(0))>>>0;return h};
 function body(P){if(P.__b)return P.__b;const h=hashP(P),slim=P.hairStyle==='long'||P.hairStyle==='bun'||(P.hairStyle==='curly'&&h%2),pl=P.gait==='brisk'&&P.style==='suit';
   return P.__b={leg:pl?20:18+h%4,sh:slim?6.2:7.2,wa:slim?4.3:5.7,hip:slim?5.3:5.4,slim,head:1}}
@@ -180,13 +182,14 @@ function bow(P,b){const B=body(P),S=ramp(P.skin),PN=ramp(P.pants),SH=ramp(P.shoe
 
 /* ---- cache ---- */
 const C=new Map();let ids=0;const IDS=new WeakMap();const pid=P=>{let i=IDS.get(P);if(!i){i=++ids;IDS.set(P,i)}return i};
-function bake(e){outline();const c=e?e.c:document.createElement('canvas');c.width=BW;c.height=BH;c.getContext('2d').putImageData(im,0,0);const m=e?e.m:document.createElement('canvas');m.width=BW;m.height=BH;const g=m.getContext('2d');g.drawImage(c,0,0);g.globalCompositeOperation='source-in';g.fillStyle='rgb(0,0,255)';g.fillRect(0,0,BW,BH);
-  const k=e?e.k:document.createElement('canvas');k.width=BW;k.height=BH;const h=k.getContext('2d');h.drawImage(c,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#000';h.fillRect(0,0,BW,BH);return{c,m,k}}
+/* the three layers of a sprite (colour, material, shadow) are written straight from the pixels, and old canvases are used again */
+const OLD=[],mpx=new Uint8ClampedArray(BW*BH*4),mim=new ImageData(mpx,BW,BH),new1=()=>{const c=document.createElement('canvas');c.width=BW;c.height=BH;c.g=c.getContext('2d',{willReadFrequently:false});return c};
+function bake(e){outline();const t=e||OLD.pop()||{c:new1(),m:new1(),k:new1()},m32=new Uint32Array(mpx.buffer),p32=new Uint32Array(px.buffer);t.c.g.putImageData(im,0,0);for(let i=0;i<m32.length;i++)m32[i]=p32[i]>>>24?0xffff0000:0;t.m.g.putImageData(mim,0,0);for(let i=0;i<m32.length;i++)m32[i]=p32[i]>>>24?0xff000000:0;t.k.g.putImageData(mim,0,0);return{c:t.c,m:t.m,k:t.k}}
 const R2=v=>Math.round(v*5)/5,Q=v=>Math.round(v*10)/10;
 /* a pose that is new every frame (playing, bowing) keeps one canvas of its own instead of filling the cache */
 const LV=new WeakMap();function live(P,kind,q){let e=LV.get(P);px.fill(0);DXX=DYY=0;const hd=kind==='side'?side(P,q):kind==='bow'?bow(P,q.b):front(P,q,kind==='back');e=bake(e);e.hand=hd;LV.set(P,e);return e}
 function get(P,kind,q){const key=pid(P)+kind+JSON.stringify(q);let e=C.get(key);if(e){C.delete(key);C.set(key,e);return e}
-  if(C.size>560){let n=0;for(const k of C.keys()){C.delete(k);if(++n>180)break}}
+  if(C.size>560){let n=0;for(const[k,e]of C){C.delete(k);if(OLD.length<200)OLD.push(e);if(++n>180)break}}
   px.fill(0);DXX=DYY=0;const hd=kind==='side'?side(P,q):kind==='bow'?bow(P,q.b):front(P,q,kind==='back');e=bake();e.hand=hd;C.set(key,e);return e}
 /* draw anything with the same brushes and outline, straight onto another canvas */
 function paint(g,fn){px.fill(0);DXX=DYY=0;fn({cap,ell,box,dot,put,has,ramp,rows});outline();g.putImageData(im,0,0)}
