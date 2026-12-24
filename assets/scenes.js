@@ -302,7 +302,7 @@ function start(canvas, opts) {
     stop() { stopped = true; cancelAnimationFrame(raf); } };
 }
 /* an off-screen copy of one scene, painted on request (the gallery's doors and walk-in rooms use this) */
-function make(name) { const g = sheet(), sc = build(name); return { name, w: W, h: H, canvas: g.canvas, grass: sc.grass || null, paint(t) { render(g, sc, t + 40); } }; }
+function make(name) { const g = sheet(), sc = build(name); return { name, w: W, h: H, canvas: g.canvas, grass: sc.grass || null, me: sc.me, head: sc.head, paint(t) { render(g, sc, t + 40); } }; }
 window.AZScenes = { names: NAMES, core: CORE, titles: TITLES, w: W, h: H, start, make, add, drop: n => { delete BUILT[n]; },
   kit: { W, H, TAU, clamp, mix, ss, hash, noise, fbm, ridged, stones, WO, hex, rp, BAYER, tone, lerp3, buf, put, cv, sheet, box, R, limb, sky, stars, moon, blobs, cloud, cloudBank, streaks, drift, profile, peaks, massif, crag, pine, pineBelt, meadow, bush, tree, glow, sparkle, water, tint, birds, rays, mist, grade, LEAF, LEAF_D, PINE, BARK, ROCK, GRASS } };
 })();
