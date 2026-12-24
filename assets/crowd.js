@@ -1,7 +1,9 @@
 /* The audience. Smaller, truer proportions than the main cast: each person is a bust shaded per pixel in seven tones,
    seen from behind (the stalls) or three-quarter on (the balconies), with their own face, hair and clothes. */
 (function(){'use strict';
-const BW=84,BH=100,OX=42,OY=66,px=new Uint8ClampedArray(BW*BH*4),im=new ImageData(px,BW,BH);
+/* two canvases to paint on: the usual one, and a big one for people sitting close to you */
+const mkPad=(w,h,x,y)=>{const p=new Uint8ClampedArray(w*h*4);return{w,h,x,y,p,i:new ImageData(p,w,h)}},PADS=[mkPad(84,100,42,66),null];
+let BW=84,BH=100,OX=42,OY=66,px=PADS[0].p,im=PADS[0].i;const usePad=n=>{const q=PADS[n]||(PADS[n]=mkPad(128,176,64,122));BW=q.w;BH=q.h;OX=q.x;OY=q.y;px=q.p;im=q.i};
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,lerp3=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
 function hash(x,y){let h=(x|0)*374761393+(y|0)*668265263;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
 function noise(x,y){const X=Math.floor(x),Y=Math.floor(y);let a=x-X,b=y-Y;a=a*a*(3-2*a);b=b*b*(3-2*b);return mix(mix(hash(X,Y),hash(X+1,Y),a),mix(hash(X,Y+1),hash(X+1,Y+1),a),b)}
@@ -89,9 +91,9 @@ function paint(L,view,st,f){const q={};PH=null;if(view==='back'){q.sw=f?.8:0;tor
 function finish(rim,dim){const src=px.slice(),at=(x,y)=>x<0||y<0||x>=BW||y>=BH?0:src[(y*BW+x)*4+3];for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const i=(y*BW+x)*4;if(src[i+3]){if(rim&&!at(x,y-1)){for(let c=0;c<3;c++)px[i+c]+=([255,196,140][c]-px[i+c])*.42}else if(rim&&!at(x,y-2)){for(let c=0;c<3;c++)px[i+c]+=([255,180,130][c]-px[i+c])*.18}continue}let r=0,g=0,b=0,n=0;for(const[a,c]of[[1,0],[-1,0],[0,1],[0,-1]])if(at(x+a,y+c)){const j=((y+c)*BW+x+a)*4;r+=src[j];g+=src[j+1];b+=src[j+2];n++}if(n){px[i]=r/n*.26+8;px[i+1]=g/n*.2+5;px[i+2]=b/n*.28+16;px[i+3]=255}}
   if(dim<1)for(let i=0;i<px.length;i+=4)if(px[i+3]){px[i]=px[i]*dim+10*(1-dim);px[i+1]=px[i+1]*dim+4*(1-dim);px[i+2]=px[i+2]*dim+22*(1-dim)}}
 const C=new Map(),LK=[];
-function get(id,view,st,f,k,dim){const key=id+view+st+f+'|'+k+'|'+dim;let e=C.get(key);if(e){return e}if(C.size>1900){let n=0;for(const q of C.keys()){C.delete(q);if(++n>400)break}}const L=LK[id]||(LK[id]=look(id));px.fill(0);K=k;paint(L,view,st,f);const ph=PH;finish(view==='back',dim);const c=document.createElement('canvas');c.width=BW;c.height=BH;c.getContext('2d').putImageData(im,0,0);const m=document.createElement('canvas');m.width=BW;m.height=BH;const g=m.getContext('2d');g.drawImage(c,0,0);g.globalCompositeOperation='source-in';g.fillStyle='rgb(0,0,255)';g.fillRect(0,0,BW,BH);e={c,m,phone:ph};C.set(key,e);return e}
+function get(id,view,st,f,k,dim){const key=id+view+st+f+'|'+k+'|'+dim;let e=C.get(key);if(e){return e}if(C.size>1900){let n=0;for(const q of C.keys()){C.delete(q);if(++n>400)break}}const L=LK[id]||(LK[id]=look(id));usePad(k>1.25?1:0);px.fill(0);K=k;paint(L,view,st,f);const ph=PH;finish(view==='back',dim);const c=document.createElement('canvas');c.width=BW;c.height=BH;c.getContext('2d').putImageData(im,0,0);const m=document.createElement('canvas');m.width=BW;m.height=BH;const g=m.getContext('2d');g.drawImage(c,0,0);g.globalCompositeOperation='source-in';g.fillStyle='rgb(0,0,255)';g.fillRect(0,0,BW,BH);e={c,m,phone:ph,ox:OX,oy:OY};usePad(0);C.set(key,e);return e}
 /* art is painted a few people at a time, so a whole room can change pose without a hitch */
 let budget=6;function soft(id,view,st,f,k,dim){const key=id+view+st+f+'|'+k+'|'+dim;let e=C.get(key);if(e)return e;if(budget>0){budget--;return get(id,view,st,f,k,dim)}return C.get(id+view+'idle0|'+k+'|'+dim)||get(id,view,'idle',0,k,dim)}
 function define(id,o){LK[id]=Object.assign(look(id),o);for(const k of C.keys())if(k.startsWith(id+'back')||k.startsWith(id+'front'))C.delete(k);return id}
-window.AZCrowd={get,soft,define,refill(n){budget=n},look,ox:OX,oy:OY,w:BW,h:BH,size:()=>C.size};
+window.AZCrowd={get,soft,define,refill(n){budget=n},look,ox:42,oy:66,w:84,h:100,size:()=>C.size};
 })();
