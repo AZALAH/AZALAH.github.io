@@ -31,6 +31,13 @@ function body(P){if(P.__b)return P.__b;const h=hashP(P),slim=P.hairStyle==='long
   return P.__b={leg:pl?20:18+h%4,sh:slim?6.2:7.2,wa:slim?4.3:5.7,hip:slim?5.3:5.4,slim,head:1}}
 
 /* ---- heads ---- */
+/* short natural curls on top, sides faded into the skin */
+function curlTop(H,cx,cy,rx,ry,y1){ell(cx,cy,rx,ry,H,{y1,b:-.06});for(let y=Math.floor(cy-ry);y<=y1;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const a=(x+.5-cx)/rx,b=(y+.5-cy)/ry,d=a*a+b*b;if(d>=1)continue;const k=(x*2+y*3+(y&1))%5;if(k===0||k===-0)put(x,y,H[d>.72?1:x<cx?3:2]);else if((x+y*2)%4===0)put(x,y,H[0])}for(let i=-Math.floor(rx)+1;i<rx-1;i+=2){const e=Math.sqrt(1-((i+.5)/rx)**2)*ry;put(Math.round(cx+i),Math.round(cy-e-.4),H[i<0?2:1])}}
+function fadeRow(S,H,x0,x1,y,t){for(let x=x0;x<=x1;x++)if(has(x,y))put(x,y,mixc(S[1],H[1],t))}
+function veil(P,view,sw){const C=ramp(P.hij||'#f2f0ec',1);if(view==='side'){ell(-.6,-44,7.6,8.4,C);rows(-39,-21,t=>[-6.4-t*3.4+sw*t,5.4+t*4.2+sw*t*.6],C,{b:.03});for(let j=-37;j<-22;j++){put(-3+Math.round((j+37)*-.1),j,C[1]);put(3+Math.round((j+37)*.12),j,C[1])}}
+  else{ell(0,-44,7.7,8.5,C);rows(-39,-21,t=>[-6.6-Math.pow(t,.45)*4.8,6.6+Math.pow(t,.45)*4.8],C,{b:.03});for(let j=-37;j<-22;j++){const q=(j+37)/15;put(Math.round(-3-q*3),j,C[1]);put(Math.round(2+q*3),j,C[1]);if(view==='back')put(0,j,C[1])}}}
+function veilFace(P,S,cx,rx){ell(cx,-42.4,rx,6,S,{b:.14})}
+function skirtOn(P,b,side,sw){const C=ramp(P.skirt),hip=-b.leg-3;rows(hip,-3,t=>side?[-4.8-t*2.6-(sw||0)*t,4.8+t*2.4+(sw||0)*t]:[-5.8-t*2.6,5.8+t*2.6],C,{b:.02});for(let j=hip+4;j<-3;j++){const q=(j-hip)/(-3-hip);put(Math.round(-2-q*2),j,C[1]);put(Math.round(2+q*2),j,C[1]);if(j%2)put(Math.round(q),j,C[3])}}
 function hairBack(P,H,view,sw){const s=P.hairStyle,x=0;
   if(s==='long'){if(view==='side'){cap(-3,-44,5.2,-5.5+sw,-33,3.6,H);cap(-5,-37,3.4,-5.8+sw*1.4,-30,1.8,H)}else{cap(-5,-44,4,-6.2+sw*.4,-32,2.6,H,{d:-1});cap(5,-44,4,6.2+sw*.4,-32,2.6,H,{d:-1})}}
   if(s==='bun'){if(view==='side')ell(-7+sw*.4,-47,3.4,3.3,H);else ell(0,-53.4,3.8,3.2,H)}
@@ -46,7 +53,7 @@ function faceFront(P,q,S){const lx=q.look||0,e=rgb('#1c1420'),hr=ramp(P.hair,1),
   if(q.mouth===2){box(-1+lx,y+5,3,2,'#4a1a20');dot(lx,y+6,'#c86a6a')}else if(q.mouth===1){box(-2+lx,y+5,4,1,'#5a2020');dot(-2+lx,y+4.6,S[1]);box(-1+lx,y+6,2,1,'#f4e8e0')}else{box(-1+lx,y+5,2,1,rgb(P.mouth||'#7a3f2c'))}
   if(P.glasses){const g=rgb('#26222e');for(const X of[-5,1]){box(X+lx,y-1,5,1,g);box(X+lx,y+3,5,1,g);box(X+lx,y,1,3,g);box(X+lx+4,y,1,3,g);dot(X+lx+3,y,'#bcd8f0')}box(-1+lx,y,2,1,g)}}
 const mixc=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-function headFront(P,q,back){const S=ramp(P.skin),H=ramp(P.hair,1),s=P.hairStyle,sw=q.hs||0;DXX+=q.hx||0;DYY+=q.hy||0;
+function headFront(P,q,back){const S=ramp(P.skin),H=ramp(P.hair,1),s=P.hairStyle,sw=q.hs||0;DXX+=q.hx||0;DYY+=q.hy||0;if(s==='hijab'){veil(P,back?'back':'front',0);if(!back){veilFace(P,S,0,5);q.face!==false&&faceFront(P,q,S);const C=ramp(P.hij||'#f2f0ec',1);cap(-5,-46.5,1.2,0,-48.6,1.3,C,{b:.1});cap(5,-46.5,1.2,0,-48.6,1.3,C)}DXX-=q.hx||0;DYY-=q.hy||0;return}
   if(!back)hairBack(P,H,'front',sw);
   /* ears, face */
   if(!back){ell(-6.4,-41.5,1.7,2.2,S,{d:-1});ell(6.4,-41.5,1.7,2.2,S,{d:-1})}
@@ -55,12 +62,14 @@ function headFront(P,q,back){const S=ramp(P.skin),H=ramp(P.hair,1),s=P.hairStyle
   if(back){if(s==='long'){ell(0,-45,7.4,7.4,H);rows(-46,-30,t=>[-7+t*.8+sw*t*.5,7-t*.8+sw*t*.5],H);for(let i=-4;i<=4;i+=3)for(let j=-42;j<-32;j++)put(i,j,H[1])}
     else if(s==='curly'){for(const[a,b,r]of[[0,-47,6],[-5,-46,4.6],[5,-46,4.6],[-5.6,-41.4,3.8],[5.6,-41.4,3.8],[0,-41,5.4]])ell(a,b,r,r,H)}
     else if(s==='buzz')ell(0,-45,6.7,6.4,H,{y1:-41});
+    else if(s==='fade'){for(let y=-47;y<-38;y++)fadeRow(S,H,-7,6,y,Math.max(.12,Math.min(1,(-39-y)/7)));curlTop(H,0,-47.6,6.9,4.9,-46);for(let i=-4;i<4;i++)put(i,-39,mixc(S[1],H[1],.35))}
     else{ell(0,-45.4,7.1,7,H,{y1:-39});box(-4,-39,8,2,H[1]);if(s==='bun')ell(0,-49,4.2,3.6,H)}}
   else{q.face!==false&&faceFront(P,q,S);
     if(s==='long'){ell(0,-47.6,7.3,5,H,{y1:-46});cap(-5.6,-47,2.4,-7+sw*.3,-36,1.7,H,{sep:1});cap(5.6,-47,2.4,7+sw*.3,-36,1.7,H,{sep:1});cap(1,-50.4,2.6,-4.6,-46.6,1.5,H,{b:.12});cap(1.4,-50.4,2.4,5,-46.8,1.4,H)}
     else if(s==='bun'){ell(0,-48,7,4.6,H,{y1:-47});cap(-5.8,-47,1.8,-6.6,-42.4,1.1,H);cap(5.8,-47,1.8,6.6,-42.4,1.1,H);for(let i=-3;i<4;i+=2)put(i,-49,H[4])}
     else if(s==='curly'){for(const[a,b,r]of[[-5.4,-48,3.6],[5.4,-48,3.6],[-2,-50.6,3.8],[2.4,-50.6,3.8],[-6.6,-44.4,2.6],[6.6,-44.4,2.6],[0,-48.4,3.4]])ell(a+sw*.2,b,r,r,H);for(const[a,b]of[[-4,-46],[0,-46],[3,-46]])ell(a+.5,b,1.8,1.6,H,{b:.1})}
     else if(s==='buzz'){ell(0,-46.6,6.7,4.6,H,{y1:-47});box(-6,-46,1,3,H[1]);box(5,-46,1,3,H[1])}
+    else if(s==='fade'){for(let y=-47;y<-42;y++){const t=Math.max(.15,(-42-y)/5);for(const x of[-6,-7,5,6])if(has(x,y))put(x,y,mixc(S[1],H[1],t))}curlTop(H,0,-48.2,6.7,4.4,-48);for(let i=-5;i<5;i++)put(i,-47,H[i<-3||i>2?1:0])}
     else if(s==='mason'){ell(0,-47.6,7,4.6,H,{y1:-46});cap(-5,-47.5,2.6,4.4,-51.4,3,H,{b:.12});cap(-3,-49,2,6.4,-49,1.8,H);box(-7,-46,2,5,H[2]);box(5,-46,2,5,H[1])}
     else{ell(0,-47.8,7,4.8,H,{y1:-47});cap(-6,-47.4,1.7,-6.4,-43.4,1,H);cap(6,-47.4,1.7,6.4,-43.4,1,H);cap(3,-50.8,2.6,-4.6,-47.4,1.9,H,{b:.12});cap(1,-51.2,2,5.6,-47.6,1.6,H,{b:.05});ell(1.4,-52.2,2.4,1.5,H,{b:.2})}}
   hats(P,q,0);DXX-=q.hx||0;DYY-=q.hy||0}
@@ -68,17 +77,19 @@ function hats(P,q,side){const o=side?-1:0;
   if(P.headset){const r=ramp('#d8434a');for(let a=-3.05;a<-.1;a+=.12)dot(o+Math.cos(a)*7.8,-44+Math.sin(a)*8.6,r[a<-1.6?3:2]);if(side)ell(-1,-42.6,2.6,3.2,r);else{ell(-7.6,-42.4,1.9,3.1,r);ell(7.6,-42.4,1.9,3.1,r,{d:-1})}}
   if(P.toque){const w=ramp('#f2f0ea',1);rows(-54,-48,t=>[-6+o,6+o],w,{d:-1});ell(-3.6+o,-57,4.4,3.8,w);ell(3.6+o,-57,4.4,3.8,w);ell(o,-59.4,4.4,3.6,w);box(-6+o,-49,12,1,w[1])}
   if(P.hat){const h=ramp(P.hat);ell(o,-49,7.6,5,h,{y1:-48});box(-8+o,-48,side?17:16,2,h[0]);box(-1+o,-51,2,2,'#d8b45a')}}
-function headSide(P,q){const S=ramp(P.skin),H=ramp(P.hair,1),s=P.hairStyle,sw=q.hs||0;DXX+=q.hx||0;DYY+=q.hy||0;
+function headSide(P,q){const S=ramp(P.skin),H=ramp(P.hair,1),s=P.hairStyle,sw=q.hs||0,hj=s==='hijab';DXX+=q.hx||0;DYY+=q.hy||0;if(hj)veil(P,'side',sw);
   hairBack(P,H,'side',sw);
-  ell(.2,-43.6,6.3,7,S,{b:.14});rows(-42,-37,t=>[-4.5+t*1.4,6-t*t*1.7],S,{b:.04});dot(6,-41,S[3]);dot(6,-40,S[1]);for(let i=0;i<4;i++)put(i,-36,S[1]);
+  if(hj){ell(2.8,-42.6,4,5.8,S,{b:.14})}else{ell(.2,-43.6,6.3,7,S,{b:.14});rows(-42,-37,t=>[-4.5+t*1.4,6-t*t*1.7],S,{b:.04})}dot(6,-41,S[3]);dot(6,-40,S[1]);for(let i=0;i<4;i++)put(i,-36,S[1]);
   const y=-43+(q.ed||0),e=rgb('#1c1420'),br=/c8c8c8|d4d4d4/.test(P.hair)?rgb('#8a8a90'):P.hair==='#d9b26a'?rgb('#8a6030'):H[1];
   if(q.blink)box(2,y+2,3,1,S[0]);else{box(3,y,2,3,e);dot(3,y,'#ffffff');dot(2,y+1,S[1])}
   box(2,y-2-(q.brow?1:0),4,1,br);if(!P.beard)dot(1,y+4,mixc(S[2],[220,90,80],.28));
   if(P.beard){const B=ramp(P.hair,1);for(let j=0;j<5;j++)for(let i=-2+j*.4;i<6-j*.8;i++)if(j>0||i<2)put(Math.round(i),y+4+j,B[i<1?1:2])}
   if(q.mouth===2){box(4,y+5,2,2,'#4a1a20')}else box(4,y+5,2,1,q.mouth===1?'#5a2020':P.mouth||'#7a3f2c');
-  ell(-1.8,-41.6,1.7,2.3,S,{sep:1});dot(-2,-42,S[1]);
+  if(!hj){ell(-1.8,-41.6,1.7,2.3,S,{sep:1});dot(-2,-42,S[1])}else{const C=ramp(P.hij||'#f2f0ec',1);cap(1,-49.4,1.6,6,-46.6,1,C,{b:.08});cap(-1,-46,1.6,.2,-38,1.4,C)}
   if(P.glasses){const g=rgb('#26222e');box(1,y-1,5,1,g);box(1,y+3,5,1,g);box(1,y,1,3,g);box(5,y,1,3,g);box(-3,y,4,1,g);dot(4,y,'#bcd8f0')}
-  if(s==='long'){ell(-.6,-47.6,7.2,5,H,{y1:-46});cap(-3,-47,3.6,-4.8+sw,-36,2.6,H,{sep:1});cap(1,-50.6,2.4,5,-46.8,1.4,H,{b:.1})}
+  if(hj){}
+  else if(s==='fade'){for(let y=-47;y<-39;y++)for(let x=-7;x<=(y<-44?3:-2);x++)if(has(x,y)&&!(x>-4&&x<1&&y>-44))put(x,y,mixc(S[1],H[1],Math.max(.12,Math.min(.95,(-39.5-y)/7))));curlTop(H,-.5,-48,6.7,4.6,-47);for(let i=2;i<6;i++)put(i,-47,H[1])}
+  else if(s==='long'){ell(-.6,-47.6,7.2,5,H,{y1:-46});cap(-3,-47,3.6,-4.8+sw,-36,2.6,H,{sep:1});cap(1,-50.6,2.4,5,-46.8,1.4,H,{b:.1})}
   else if(s==='bun'){ell(-.8,-47.6,6.9,4.8,H,{y1:-46});cap(-4.6,-46,2.6,-4.4,-41,1.8,H);for(let i=-3;i<3;i+=2)put(i,-50,H[4])}
   else if(s==='curly'){for(const[a,b,r]of[[4,-48.4,3],[0,-50.6,3.8],[-4,-48.6,4],[-5.6,-44.6,3.4],[-4.6,-40.8,2.8],[1,-47.4,3]])ell(a+(a<0?sw*.3:0),b,r,r,H)}
   else if(s==='buzz'){ell(-.6,-46.4,6.7,5.2,H,{y1:-46});cap(-4.4,-46,2,-4.2,-42,1.4,H,{d:-1})}
@@ -134,14 +145,15 @@ function side(P,q){const b=body(P),S=ramp(P.skin),PN=ramp(P.pants),SH=ramp(P.sho
   if(q.sit){const n=(x,y,d)=>{cap(-1,hip+1,3,8+x,hip+1,2.7,PN,{d,sep:!d});cap(8+x,hip+1,2.6,8.4+x+y,hip+14,2.1,PN,{d,sep:!d});shoeSide(9+x+y,hip+18,SH.map((c,i)=>SH[clamp(i+d,0,4)]))};n(1.5,1,-1);n(0,-(q.tap||0),0)}
   else{const by=q.bob||0;q.feet.forEach(([fx,fy,heel],i)=>{const d=i?0:-1,F=[fx,fy+by],[kx,ky,ax,ay]=ik(i?.5:-.5,hip+1,F[0],F[1]-2.4,b.leg/2-.9,b.leg/2-.9,1);if(i)line2(.5,hip+1,3.1,kx,ky,2.6,ax,ay,2,PN);cap(i?.5:-.5,hip+1,3.1,kx,ky,2.6,PN,{d});cap(kx,ky,2.6,ax,ay,2,PN,{d});shoeSide(ax,ay+2.4,SH.map((c,k)=>SH[clamp(k+d,0,4)]),heel)});
     if(P.style==='apron'){const A=ramp(P.apron),fl=q.flap||0;for(let j=0;j<9;j++)for(let i=1;i<6;i++)put(i+(j>5&&i>3?1:0)-(fl&&j>4?1:0),hip+1+j,A[i<3?2:3])}}
-  torsoSide(P,b,q);
+  if(P.skirt&&!q.sit)skirtOn(P,b,1,Math.abs((q.feet[1][0]-q.feet[0][0])*.12));torsoSide(P,b,q);
   const sv=[DXX,DYY];DXX+=Math.round(L);headSide(P,{...q,hx:q.hdx||0,hy:q.hdy||0});DXX=sv[0];DYY=sv[1];
   if(!q.noNear)hd=armS(L*.9+.4,-33,q.nu,q.nf,P,SL,S,0,1,q.item);if(hd)hd=[hd[0],hd[1]+DYY];DYY=0;return hd}
 function front(P,q,back){const b=body(P),S=ramp(P.skin),PN=ramp(P.pants),SH=ramp(P.shoe),SL=ramp(P.style==='casual'?P.coat:P.sleeve),hip=-b.leg-1;let hd=null;const by=q.bob||0,sx=q.sx||0;
   if(!q.sit&&!q.nolegs)[[-3,q.a1||0],[3,q.a2||0]].forEach(([x,a],i)=>{const d=back?-1:0,lift=a,w=lift>1?.35:0;cap(x*.86+sx*.6,hip+1-by,3.2,x+(x<0?-.2:.2),hip+b.leg/2-lift*.6,2.6+w,PN,{d,sep:i});cap(x+(x<0?-.2:.2),hip+b.leg/2-lift*.6,2.6+w,x,-3-lift,2+w,PN,{d});shoeFront(x,0-lift,SH)});
+  if(P.skirt&&!q.sit&&!q.nolegs)skirtOn(P,b,0);
   if(q.sit){[-4,4].forEach((x,i)=>{cap(x*.7,hip+1,3,x,hip+5,3.4,PN,{b:.12,sep:i});cap(x,hip+6,2.9,x,hip+16,2.1,PN,{sep:i});shoeFront(x,hip+20,SH)})}
   DXX=Math.round(sx);DYY=-by-(q.st||0);
-  const arms=()=>{if(q.hands)q.hands.forEach(([hx,hy],i)=>{const s=i?1:-1,ox=s*(b.sh-.6),oy=-33.4,ex=(ox+hx-DXX)/2+s*(3+Math.abs(hx-ox)*.06),ey=(oy+hy-DYY)/2+2.4;line2(ox,oy+3,1.9,ex,ey,2,hx-DXX,hy-DYY,1.6,SL);cap(ox,oy,2.4,ex,ey,2.1,SL);cap(ex,ey,2.1,mix(ex,hx-DXX,.8),mix(ey,hy-DYY,.8),1.8,SL);if(P.style==='suit')ell(mix(ex,hx-DXX,.88),mix(ey,hy-DYY,.88),1.7,1.7,ramp(P.shirt,1));hand(hx-DXX,hy-DYY,S)});
+  const arms=()=>{if(q.hands)q.hands.forEach(([hx,hy],i)=>{const s=i?1:-1,ox=s*(b.sh-.6),oy=-33.4,ex=q.el?q.el[i][0]:(ox+hx-DXX)/2+s*(3+Math.abs(hx-ox)*.06),ey=q.el?q.el[i][1]:(oy+hy-DYY)/2+2.4;line2(ox,oy+3,1.9,ex,ey,2,hx-DXX,hy-DYY,1.6,SL);cap(ox,oy,2.4,ex,ey,2.1,SL);cap(ex,ey,2.1,mix(ex,hx-DXX,.8),mix(ey,hy-DYY,.8),1.8,SL);if(P.style==='suit')ell(mix(ex,hx-DXX,.88),mix(ey,hy-DYY,.88),1.7,1.7,ramp(P.shirt,1));hand(hx-DXX,hy-DYY,S)});
     else[[-1,q.A[0],q.A[1]],[1,q.A[2],q.A[3]]].forEach(([s,u,f],i)=>{const ox=s*(b.sh-.7),oy=-33.4,ex=ox+s*(.9+Math.sin(u)*8),ey=oy+Math.cos(u)*8,hx=ex+s*Math.sin(f)*7.4,hy=ey+Math.cos(f)*7.4,dd=back?-0:0;
       line2(ox,oy+3,1.9,ex,ey,2,hx,hy,1.6,SL);cap(ox,oy,2.3,ex,ey,2,SL,{d:dd});if(P.style==='casual'){cap(ex,ey,1.8,hx,hy,1.5,S);cap(ox,oy,2.4,mix(ox,ex,.8),mix(oy,ey,.8),2.3,SL)}else{cap(ex,ey,2,mix(ex,hx,.8),mix(ey,hy,.8),1.8,SL);if(P.style==='suit')ell(mix(ex,hx,.88),mix(ey,hy,.88),1.7,1.7,ramp(P.shirt,1))}
       hand(hx,hy,S);if(i){if(q.item)item(q.item,hx-1,hy);hd=[hx+DXX,hy+DYY]}})};
