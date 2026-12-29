@@ -4,8 +4,8 @@ Usage: python3 build.py <site repo> <out game dir>"""
 import json, os, re, shutil, subprocess, sys
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
-SITE = ARGS[0] if len(ARGS) > 0 else '/home/claude/azalah.github.io'
-OUT = ARGS[1] if len(ARGS) > 1 else '/home/claude/r36s/game'
+SITE = ARGS[0] if len(ARGS) > 0 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = ARGS[1] if len(ARGS) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'game')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 
