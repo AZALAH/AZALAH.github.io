@@ -136,12 +136,12 @@ body.touch #subtitle{bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 #loading{background:#0b0e1a;display:block;padding:0;text-align:left;image-rendering:pixelated}
 #loading::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,7,16,0) 35%,rgba(5,7,16,.55) 65%,rgba(5,7,16,.92) 100%);pointer-events:none}
 #lcv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-#loading .lbox{position:absolute;z-index:2;left:max(28px,env(safe-area-inset-left,0px));right:28px;bottom:calc(34px + env(safe-area-inset-bottom,0px));max-width:620px;display:flex;flex-direction:column;gap:10px}
-#loading .lf{font-family:var(--f-ui);font-size:clamp(13px,1.8vw,16px);text-shadow:2px 2px 0 #0b1830}
-#loading .ln{font-family:var(--f-ui);font-size:clamp(30px,6vw,58px);line-height:1;color:#fff;text-shadow:3px 3px 0 #10162c}
-#loading .bar{width:min(360px,70vw);height:6px;background:rgba(255,255,255,.16);box-shadow:none;margin:6px 0 4px}
+#loading .lbox{position:absolute;z-index:2;left:max(6vw,24px);right:max(6vw,24px);bottom:calc(8vh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+#loading .lf{font-family:var(--f-ui);font-size:clamp(15px,1.7vw,24px);text-shadow:2px 2px 0 #0b1830}
+#loading .ln{font-family:var(--f-ui);font-size:clamp(40px,8vw,104px);line-height:1;color:#fff;text-shadow:3px 3px 0 #10162c}
+#loading .bar{width:100%;height:clamp(10px,1.7vh,16px);background:rgba(255,255,255,.16);box-shadow:none;margin:6px 0 4px}
 #loading .bar i{box-shadow:0 0 10px rgba(255,210,122,.6)}
-#loading .tip{font-size:clamp(19px,2.2vw,23px);line-height:1.2;color:#dfe4f0;text-shadow:1px 1px 0 #000;max-width:56ch;margin:0}
+#loading .tip{font-size:clamp(20px,2.2vw,30px);line-height:1.2;color:#dfe4f0;text-shadow:1px 1px 0 #000;max-width:56ch;margin:0}
 #loading .tip b{display:inline;font-family:var(--f-ui);font-size:13px;color:#ffd27a;text-shadow:1px 1px 0 #3f2f10;margin-right:10px}
 .lspin{position:absolute;z-index:2;right:max(28px,env(safe-area-inset-right,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));display:flex;gap:6px}
 .lspin i{width:10px;height:10px;background:#ffd27a;animation:lsp 1s steps(1) infinite}
