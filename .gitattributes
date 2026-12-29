@@ -1,0 +1,12 @@
+* text=auto
+game-manifest.json -text
+*.html -text
+*.js -text
+*.css -text
+*.json -text
+*.txt -text
+*.webp binary
+*.png binary
+*.mp3 binary
+*.ttf binary
+*.ico binary

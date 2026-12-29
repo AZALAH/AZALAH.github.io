@@ -5,6 +5,13 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const root = path.join(__dirname, '..');
 const include = ['index.html', 'gallery.html', 'assets', 'launcher/ui'];
 const files = [];
+// A page and its scripts must always be the same version, so every script and style link carries a short hash of its file.
+const hash8 = p => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, p))).digest('hex').slice(0, 8);
+for (const page of ['index.html', 'gallery.html']) {
+  const abs = path.join(root, page), old = fs.readFileSync(abs, 'utf8');
+  const now = old.replace(/(src|href)="(assets\/[\w./-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, a, f) => `${a}="${f}?v=${hash8(f)}"`);
+  if (now !== old) fs.writeFileSync(abs, now);
+}
 function walk(rel) {
   const abs = path.join(root, rel), st = fs.statSync(abs);
   if (st.isDirectory()) { for (const n of fs.readdirSync(abs).sort()) if (!n.startsWith('.')) walk(rel + '/' + n); return; }

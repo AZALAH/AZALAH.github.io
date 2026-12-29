@@ -14,16 +14,15 @@ b0 = html.index('<body'); b0 = html.index('>', b0) + 1
 s0 = html.index('<script', b0)
 body = html[b0:s0]
 js = html[html.index('>', html.rindex('<script')) + 1:html.rindex('</script>')]
-scenes = '\n'.join(open(os.path.join(SITE, 'assets', f), encoding='utf-8').read() for f in ('scenes.js', 'people.js', 'crowd.js', 'sound.js'))
+scenes = '\n'.join(open(os.path.join(SITE, 'assets', f), encoding='utf-8').read() for f in ('scenes.js', 'people.js', 'crowd.js', 'sound.js', 'gallery-data.js'))
 
 # handheld-only changes to the gallery code; each must match exactly once
 PATCHES = [
     ("cv.width=W;cv.height=H;for(const k of GFX", "SI=1;SO=1;cv.width=W;cv.height=H;for(const k of GFX"),
-    ("function renderSky(){\n", "function renderSky(){if(window.azalahHandheld){const q=Math.floor(time*5);if(q===renderSky.q)return;renderSky.q=q}\n"),
     ("querySelectorAll('button:not([disabled]),a[href]')", "querySelectorAll('button:not([disabled]),a[href],input')"),
     ("if(document.fullscreenEnabled||inLauncher)add(pmBtn('Toggle fullscreen',toggleFull));", ""),
-    ("[['','Keyboard','Controller'],['Walk','A D or ← →','Stick or D-pad'],['Interact, confirm','E, Enter or Space','A'],['Back, stand up','Esc','B'],['Pause','Esc or P','Start'],['Every exhibit','Pause menu','Y'],['Change song at the piano','← →','LB RB'],['Perform at the piano','P, then D F J K','X, then D-pad and X B'],['Play along','1 to 8','Keyboard only'],['Fullscreen','F11 or F','Settings']]",
-     "[['','R36S'],['Walk','D-pad or left stick'],['Talk, look, confirm','A'],['Back, stand up','B'],['Pause menu','START'],['Every exhibit','Y'],['Controls help','SELECT'],['Change song at the piano','L1 R1'],['Perform at the piano','X'],['Play the notes','D-pad left/right, X and B']]"),
+    ("[['','Keyboard','Controller'],['Walk','A D or ← →','Stick or D-pad'],['Interact, confirm','E, Enter or Space','A'],['Back, stand up','Esc','B'],['Pause','Esc or P','Start'],['Every exhibit','Pause menu','Y'],['Change song at the piano','← →','Stick or D-pad'],['Perform a scored set','D F J K','D-pad and X B'],['Fullscreen','F11 or F','Settings']]",
+     "[['','R36S'],['Walk','D-pad or left stick'],['Talk, look, confirm','A'],['Back, stand up','B'],['Pause menu','START'],['Every exhibit','Y'],['Controls help','SELECT'],['Change song at the piano','D-pad left/right'],['Play the notes','D-pad left/right, X and B']]"),
     ("'Progress saves by itself in this '+(inLauncher?'app':'browser')+'.'", "'Progress saves by itself on the SD card.'"),
     ("pmBtn('Quit to desktop',", "pmBtn('Quit to the R36S menu',"),
 ]
@@ -64,7 +63,7 @@ json.dump({'name': 'azalah-gallery', 'version': '1.0.0', 'main': 'main.js', 'typ
 A = os.path.join(OUT, 'assets'); os.makedirs(A, exist_ok=True)
 for d in ('gallery', 'photos', 'slides', 'songs'):
     shutil.copytree(os.path.join(SITE, 'assets', d), os.path.join(A, d), dirs_exist_ok=True)
-for f in ('minecraft.ttf', 'vt323.ttf', 'props.png', 'props.json', 'vt323-OFL.txt'):
+for f in ('minecraft.ttf', 'vt323.ttf', 'props.png', 'vt323-OFL.txt'):
     shutil.copy(os.path.join(SITE, 'assets', f), A)
 for f in ('music.mp3', 'narration.mp3'):
     dst = os.path.join(A, f)

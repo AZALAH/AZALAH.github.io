@@ -126,6 +126,7 @@ body.in-screen .pano canvas{filter:blur(7px) brightness(.62);transition:filter .
 .chip{font-family:var(--f-ui);font-size:12px;padding:5px 8px 4px;color:var(--ink);background:#2b2b2b;box-shadow:inset 0 0 0 2px #4a4a4a;text-shadow:1px 1px 0 #000}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .links .btn{min-height:38px;font-size:14px}
+#laReady,#laSoon{display:flex;flex-direction:column;gap:14px}
 .deck{display:flex;flex-direction:column;gap:10px}
 .slidebox{background:#000;aspect-ratio:16/9;box-shadow:0 0 0 2px #000,0 0 0 4px #5a5a5a;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .slidebox img{width:100%;height:100%;object-fit:contain}
@@ -194,12 +195,7 @@ form.rv label{font-family:var(--f-ui);font-size:12px;color:var(--gray);display:b
 form.rv .full{grid-column:1/-1}
 form.rv input,form.rv textarea,form.rv select{width:100%;font-family:var(--f-body);font-size:21px;color:var(--white);background:#000;border:0;padding:8px 10px;box-shadow:inset 0 0 0 2px #a0a0a0}
 form.rv input:focus,form.rv textarea:focus,form.rv select:focus{outline:none;box-shadow:inset 0 0 0 2px #fff}
-form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
-.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.review{padding:12px 14px;background:#8a6a3c var(--planktex);background-size:64px 64px;image-rendering:pixelated;color:#1a1208;box-shadow:0 0 0 2px #000;font-size:20px;line-height:1.15}
-.review .stars{font-family:var(--f-ui);font-size:13px;color:#1a1208}
-.review b{display:block;font-family:var(--f-ui);font-weight:400;font-size:13px;margin:4px 0}
-.review p{margin:0}
+form.rv .rvnote{margin:0;font-size:19px;color:var(--gray)}
 
 /* ---------- server list (contact) ---------- */
 .servers{display:flex;flex-direction:column;gap:4px;max-width:640px;margin:0 auto}
@@ -250,7 +246,7 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
   </div>
   <nav class="menu" aria-label="Main menu">
     <button class="btn wide" data-open="projects">Projects</button>
-    <a class="btn wide" href="gallery.html" data-sound id="playBtn">Enter the Gallery</a>
+    <a class="btn wide" href="gallery.html" id="playBtn">Enter the Gallery</a>
     <button class="btn wide" data-open="tutorials">Run My Projects</button>
     <button class="btn wide" data-open="about">About Me</button>
     <button class="btn wide" data-open="resume">Resume</button>
@@ -272,10 +268,10 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
   <header class="sh"><h2 id="pjT">Select a Project</h2></header>
   <div class="band"><div class="inner">
     <div class="worlds" id="worlds" role="list">
-      <button class="world" role="listitem" data-proj="securedrop"><img class="ic" src="assets/slides/slide-01.jpg" alt=""><b>SecureDrop</b><span>Encrypted file transfer in Python</span><span><span class="st-done">Complete</span> · Fall 2025 · narrated walkthrough</span></button>
+      <button class="world" role="listitem" data-proj="securedrop"><img class="ic" src="assets/slides/slide-01.webp" alt=""><b>SecureDrop</b><span>Encrypted file transfer in Python</span><span><span class="st-done">Complete</span> · Fall 2025 · narrated walkthrough</span></button>
       <button class="world" role="listitem" data-proj="tokenizer"><img class="ic" src="assets/gallery/tokenizer.png" alt=""><b>Assembly Tokenizer</b><span>Assembler first pass, all in MIPS</span><span><span class="st-done">Complete</span> · Spring 2026</span></button>
       <button class="world" role="listitem" data-proj="comp4"><img class="ic" src="assets/gallery/ps7.png" alt=""><b>Computing IV Collection</b><span>Eight C++ projects, from SFML games to log parsing</span><span><span class="st-done">Complete</span> · Spring 2026 · on display in the Gallery</span></button>
-      <button class="world" role="listitem" data-proj="site"><img class="ic" src="assets/gallery/portfolio.jpg" alt=""><b>This Portfolio</b><span>Title screen, walkable gallery, café, and an elevator</span><span><span class="st-live">Live</span> · Fall 2026</span></button>
+      <button class="world" role="listitem" data-proj="site"><img class="ic" src="assets/gallery/portfolio.webp" alt=""><b>This Portfolio</b><span>Title screen, walkable gallery, café, and an elevator</span><span><span class="st-live">Live</span> · Fall 2026</span></button>
       <button class="world" role="listitem" data-proj="r36s"><canvas class="ic px" id="r36icon" width="16" height="16" aria-hidden="true"></canvas><b>Handheld Streaming</b><span>Turning an R36S Linux handheld into a game-streaming client</span><span><span class="st-wip">In progress</span> · waiting on Wi-Fi</span></button>
     </div>
 
@@ -313,7 +309,7 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
 
     <article class="detail" data-detail="site" hidden>
       <h3>This Portfolio</h3><div class="meta">HTML · CSS · JavaScript · Fall 2026</div>
-      <img class="hero" src="assets/gallery/portfolio.jpg" alt="The portfolio title screen">
+      <img class="hero" src="assets/gallery/portfolio.webp" alt="The portfolio title screen">
       <p>Hand-built with plain HTML, CSS, and JavaScript, no framework, hosted on GitHub Pages. The title screen you're on borrows Minecraft's menus. The Gallery is a walkable pixel-art museum I drew in code: a working café with customers and baristas, a shared elevator other visitors ride, characters with their own conversations, a piano, day and night, and weather.</p>
       <h4>The hard part</h4>
       <p>Making a canvas game engine stay sharp and fast on every screen, from a phone held sideways to a 4K monitor, with keyboard and touch controls.</p>
@@ -403,7 +399,7 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
 
 <!-- STATUS · advancements -->
 <section class="screen" id="status" role="dialog" aria-modal="true" aria-labelledby="stT" hidden>
-  <header class="sh"><h2 id="stT">Current Work</h2><p>What I'm working on now, and room for your review.</p></header>
+  <header class="sh"><h2 id="stT">Current Work</h2><p>What I'm working on now, and a quick way to send me your thoughts.</p></header>
   <div class="band"><div class="inner">
     <div class="adv">
       <div class="advt"><span class="frm done"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="1" y="3" width="6" height="4" fill="#c9a227"/><rect x="2" y="1" width="1" height="2" fill="#aaa"/><rect x="5" y="1" width="1" height="2" fill="#aaa"/><rect x="2" y="1" width="4" height="1" fill="#aaa"/><rect x="3" y="4" width="2" height="2" fill="#2a2a2a"/></svg></span><b class="done">Gallery 2.0</b><p>Multi-floor museum, café, elevator, and Byte's library. Live now.</p></div>
@@ -417,9 +413,9 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
       <div><label for="rvname">Name and role</label><input id="rvname" required maxlength="60" placeholder="Recruiter at Acme Security"></div>
       <div><label for="rvstars">Rating</label><select id="rvstars"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
       <div class="full"><label for="rvtext">Your thoughts</label><textarea id="rvtext" required rows="3" maxlength="400"></textarea></div>
-      <button class="btn" type="submit">Post review</button>
+      <p class="full rvnote">This opens an email to me with your review filled in. Nothing is posted on this page.</p>
+      <div class="full links"><button class="btn" type="submit">Email it to Ahmed</button><a class="btn" href="https://www.linkedin.com/in/ahmed-salah-cs2006" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
     </form>
-    <div class="reviews" id="rvlist"></div>
   </div></div>
   <footer class="sb"><button class="btn solo" data-close>Done</button></footer>
 </section>
@@ -430,7 +426,7 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
   <div class="band"><div class="inner">
     <div class="servers" id="servers" role="list">
       <button class="server" role="listitem" data-href="https://www.linkedin.com/in/ahmed-salah-cs2006"><canvas class="ic" data-icon="in" width="16" height="16" aria-hidden="true"></canvas><b>LinkedIn</b><span class="ping">1/1<span class="bars" aria-label="Excellent connection"><i></i><i></i><i></i><i></i><i></i></span></span><span class="motd">Ahmed Salah · <span style="color:var(--aqua)">open to Summer 2027 internships</span></span></button>
-      <button class="server" role="listitem" data-href="https://github.com/AZALAH"><canvas class="ic" data-icon="gh" width="16" height="16" aria-hidden="true"></canvas><b>GitHub</b><span class="ping">3 repos<span class="bars" aria-label="Excellent connection"><i></i><i></i><i></i><i></i><i></i></span></span><span class="motd">github.com/AZALAH · <span style="color:var(--green)">SecureDrop, Assembly Tokenizer, this site</span></span></button>
+      <button class="server" role="listitem" data-href="https://github.com/AZALAH"><canvas class="ic" data-icon="gh" width="16" height="16" aria-hidden="true"></canvas><b>GitHub</b><span class="ping">public repos<span class="bars" aria-label="Excellent connection"><i></i><i></i><i></i><i></i><i></i></span></span><span class="motd">github.com/AZALAH · <span style="color:var(--green)">SecureDrop, Assembly Tokenizer, this site</span></span></button>
       <button class="server" role="listitem" data-href="mailto:AhmedSalah32406@gmail.com"><canvas class="ic" data-icon="mail" width="16" height="16" aria-hidden="true"></canvas><b>Email</b><span class="ping">1/1<span class="bars" aria-label="Excellent connection"><i></i><i></i><i></i><i></i><i></i></span></span><span class="motd">AhmedSalah32406@gmail.com · <span style="color:var(--yellow)">replies within a day</span></span></button>
       <button class="server" role="listitem" data-href="gallery.html" data-same><canvas class="ic" data-icon="cafe" width="16" height="16" aria-hidden="true"></canvas><b>The Gallery</b><span class="ping">busy<span class="bars" aria-label="Excellent connection"><i></i><i></i><i></i><i></i><i></i></span></span><span class="motd">Ask Mason for a tour · <span style="color:var(--gold)">fresh cold brew</span></span></button>
     </div>
@@ -445,13 +441,24 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
     <article class="detail">
       <div class="lhead"><img src="assets/launcher-icon.png" alt="" width="90" height="90"><div><h3>AZALAH Launcher</h3><div class="meta">Windows 10 or 11, 64-bit · about 120 MB · free</div></div></div>
       <p>The launcher installs the gallery on your computer and opens it in its own fullscreen window. It works offline, plays with a keyboard or a controller, keeps your save, and updates the game by itself whenever this site changes.</p>
-      <div class="links"><a class="btn" href="https://github.com/AZALAH/AZALAH.github.io/releases/latest/download/AZALAH-Launcher-Setup.exe">Download for Windows</a><a class="btn" href="https://github.com/AZALAH/AZALAH.github.io/tree/main/launcher" target="_blank" rel="noopener">View the code</a></div>
+      <div class="links"><a class="btn" id="laDl" href="https://github.com/AZALAH/AZALAH.github.io/releases/latest/download/AZALAH-Launcher-Setup.exe" hidden>Download for Windows</a><a class="btn" href="https://github.com/AZALAH/AZALAH.github.io/tree/main/launcher" target="_blank" rel="noopener">View the code</a></div>
+      <div id="laReady" hidden>
       <h4>Install it</h4>
       <ol class="steps">
         <li><span>Open <b>AZALAH-Launcher-Setup.exe</b> from your Downloads folder.</span></li>
         <li><span>Windows may say it protected your PC, because the app is not code-signed. Choose <b>More info</b>, then <b>Run anyway</b>.</span></li>
         <li><span>The launcher opens and adds shortcuts to your desktop and Start menu. Press <b>Play</b>.</span></li>
       </ol>
+      </div>
+      <div id="laSoon">
+      <h4>Build it yourself</h4>
+      <p>The ready-made download is not up yet. Until then you can play in the browser, or build the app from the code. You need Node.js and NSIS.</p>
+      <ol class="steps">
+        <li><span>Get the repo: <b>git clone https://github.com/AZALAH/AZALAH.github.io</b></span></li>
+        <li><span>Open its <b>launcher</b> folder and run <b>npm install</b>, then <b>npm run dist</b>.</span></li>
+        <li><span>Run <b>dist/AZALAH-Launcher-Setup.exe</b>.</span></li>
+      </ol>
+      </div>
       <div class="chips"><span class="chip">Electron</span><span class="chip">Custom file protocol</span><span class="chip">SHA-256 checked updates</span><span class="chip">Sandboxed windows</span></div>
     </article>
   </div></div>
@@ -474,8 +481,8 @@ form.rv .btn{grid-column:1/-1;justify-self:start;width:220px}
   <footer class="sb"><button class="btn solo" data-close>Done</button></footer>
 </section>
 
-<script src="assets/scenes.js"></script>
-<script src="assets/scenes2.js"></script>
+<script src="assets/scenes.js?v=e46312d5"></script>
+<script src="assets/scenes2.js?v=3c227343"></script>
 <script>
 (function(){
 'use strict';
@@ -505,15 +512,16 @@ document.addEventListener('click',e=>{if(e.target.closest('.btn,.tab,.world,.ser
 
 /* screens */
 let lastOpener=null,openId=null;
-function openScreen(id,opener){const s=document.getElementById(id);if(!s)return;$$('.screen').forEach(x=>x.hidden=true);lastOpener=opener||lastOpener;openId=id;
+function openScreen(id,opener){const s=document.getElementById(id);if(!s)return;$$('.screen').forEach(x=>x.hidden=true);lastOpener=opener||lastOpener;openId=id;if(id==='launcher')laCheck();
   s.hidden=false;s.classList.remove('anim');void s.offsetWidth;s.classList.add('anim');document.body.classList.add('in-screen');$('#title').setAttribute('aria-hidden','true');
   const f=s.querySelector('.world[aria-current="true"],.server[aria-current="true"]')||s.querySelector('.band button,.band a,.band [tabindex],.sb .btn');f&&f.focus({preventScroll:true});
   history.replaceState(null,'','#'+id)}
 function closeScreen(){if(!openId)return;stopNarration();$$('.screen').forEach(x=>x.hidden=true);openId=null;document.body.classList.remove('in-screen');$('#title').removeAttribute('aria-hidden');history.replaceState(null,'',location.pathname);lastOpener&&lastOpener.focus({preventScroll:true})}
+/* the Windows download shows up by itself as soon as a release with the installer is published */
+let laAsked=false;function laCheck(){if(laAsked)return;laAsked=true;fetch('https://api.github.com/repos/AZALAH/AZALAH.github.io/releases/latest').then(r=>r.ok?r.json():null).then(r=>{const a=r&&(r.assets||[]).find(a=>a.name==='AZALAH-Launcher-Setup.exe');if(!a)return;$('#laDl').hidden=false;$('#laReady').hidden=false;$('#laSoon').hidden=true}).catch(()=>{laAsked=false})}
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>openScreen(b.dataset.open,b)));
-$$('[data-close]').forEach(b=>b.addEventListener('click',()=>{if(openId==='projects'&&!$('#worlds').hidden===false){}closeScreen()}));
+$$('[data-close]').forEach(b=>b.addEventListener('click',closeScreen));
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!openId)return;if(openId==='projects'&&$('#worlds').hidden){showList();return}closeScreen()});
-$$('a[data-sound],a.btn').forEach(a=>a.addEventListener('click',()=>click()));
 
 /* projects */
 const worlds=$('#worlds'),pjBack=$('#pjBack');
@@ -526,7 +534,7 @@ $$('[data-jump]').forEach(b=>b.addEventListener('click',()=>{const [s,t]=b.datas
 (function r36(){const g=$('#r36icon').getContext('2d'),P=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};P('#1a1c24',0,0,16,16);P('#c9353f',2,1,12,14);P('#e0525c',2,1,12,1);P('#111',4,3,8,5);P('#55ffff',5,4,3,2);P('#55ff55',8,5,2,2);P('#222',4,10,3,1);P('#222',5,9,1,3);P('#fff2c4',10,10,1,1);P('#fff2c4',12,10,1,1);P('#fff2c4',11,9,1,1);P('#fff2c4',11,11,1,1)})();
 
 /* SecureDrop deck */
-const slides=Array.from({length:12},(_,i)=>`assets/slides/slide-${String(i+1).padStart(2,'0')}.jpg`);
+const slides=Array.from({length:12},(_,i)=>`assets/slides/slide-${String(i+1).padStart(2,'0')}.webp`);
 const narr=["This is SecureDrop, a peer-to-peer file-sharing tool designed around one question: what could an attacker do, and how do we stop it?","It starts with registration. Passwords are never stored in plain text. Each one is salted and hashed, so even if the user database leaks, attackers can't simply read the passwords or use precomputed tables to crack them.","Login reuses the exact same hashing code instead of a second implementation. One audited code path means fewer places for a security bug to hide, and credentials only live in memory while the program runs.","Each user gets an isolated contact list stored separately by account, so one user can never read or modify another user's data.","To find each other, users broadcast their presence over UDP and listen for others in background threads, so the app stays responsive. Only people already in your contacts appear, which limits who you interact with.","Typing list shows which of your trusted contacts are online right now, tying contacts and presence together.","File transfer is where security matters most. Every file is encrypted with a brand-new key before it leaves your machine, then sent over TCP, so anyone intercepting the traffic sees only scrambled data.","Encryption alone isn't enough, because an attacker could capture an encrypted file and resend it later. So every transfer carries a sequence number, and the receiver rejects anything out of order. That blocks replay attacks.","To test two users without two computers, a local test mode routes all traffic through the local machine and simulates a second user, so every feature could be verified on one machine.","Real bugs came up: mismatched ports caused refused connections, background threads froze the prompt, and online status needed a separate script. Each was traced to its root cause and fixed, which taught me as much as building the features did.","The result is a complete secure communication tool: hashed credentials, isolated user data, encrypted transfers with a unique key per file, and replay protection, all working together.","Thanks for watching. The full code is on my GitHub."];
 const segs=[null,[1.9,14.5],[15.1,29.4],[30.0,39.55],[40.15,54.5],[55.2,63.2],[63.85,78.85],[79.5,94.65],[95.3,108.9],[109.6,125.05],[125.75,139.2],[139.95,144.5]];
 let di=0,reading=false,segEnd=null,waitT=null;const na=new Audio('assets/narration.mp3');na.preload='none';
@@ -580,12 +588,8 @@ const takes={
 function showTake(k){$('#twho').textContent=takes[k][0];$('#ttext').textContent=takes[k][1];$$('.rjob').forEach(e=>e.classList.toggle('on',e.dataset.k===k))}
 $$('.rjob').forEach(e=>['mouseenter','focus','click'].forEach(ev=>e.addEventListener(ev,()=>showTake(e.dataset.k))));showTake('cvssup');
 
-/* reviews */
-const KEY='ahmed-portfolio-reviews-v2';
-const load=()=>{try{return JSON.parse(store.get(KEY))||[]}catch(e){return[]}};
-function renderReviews(){const l=$('#rvlist');l.textContent='';load().slice().reverse().forEach(r=>{const d=document.createElement('div');d.className='review';const s=document.createElement('span');s.className='stars';s.textContent='★'.repeat(r.s)+'☆'.repeat(5-r.s);const b=document.createElement('b');b.textContent=r.n;const p=document.createElement('p');p.textContent=r.t;d.append(s,b,p);l.append(d)})}
-$('#rvform').addEventListener('submit',e=>{e.preventDefault();const v=load();v.push({n:$('#rvname').value.trim(),s:+$('#rvstars').value,t:$('#rvtext').value.trim()});store.set(KEY,JSON.stringify(v));e.target.reset();renderReviews();toast('Advancement Made!','Leave a Review');chime()});
-renderReviews();
+/* reviews: sent as an email from the visitor's own mail app */
+$('#rvform').addEventListener('submit',e=>{e.preventDefault();const n=$('#rvname').value.trim(),st=$('#rvstars').value,t=$('#rvtext').value.trim();location.href='mailto:AhmedSalah32406@gmail.com?subject='+encodeURIComponent('Portfolio review from '+n)+'&body='+encodeURIComponent(st+' out of 5 stars\n\n'+t+'\n\n'+n);toast('Email ready','Press send in your mail app');chime()});
 let toastT=null;function toast(t,s){$('#toastT').textContent=t;$('#toastS').textContent=s;const el=$('#toast');el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),4200)}
 
 /* servers */
@@ -608,7 +612,8 @@ function mui(){mb.textContent='Music: '+(on?'ON':'OFF');mb.setAttribute('aria-pr
 mb.addEventListener('click',()=>{on=!on;applyVol();if(on)au.play().catch(()=>{on=false;mui()});else au.pause();store.set('ahmed-music',on?'1':'0');mui()});
 cb.addEventListener('click',()=>{clicks=!clicks;store.set('ahmed-clicks',clicks?'1':'0');mui();if(clicks)click()});
 vol.addEventListener('input',()=>{applyVol();store.set('ahmed-vol',vol.value)});
-applyVol();mui();
+on=store.get('ahmed-music')==='1';applyVol();mui();
+if(on){const first=()=>{removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(on&&au.paused)au.play().catch(()=>{on=false;mui()})};addEventListener('pointerdown',first,true);addEventListener('keydown',first,true)}
 
 /* backdrop: a different animated pixel scene on every visit */
 const backdrop=window.AZScenes?AZScenes.start($('#world'),{scene:new URLSearchParams(location.search).get('scene'),still:store.get('azalah-still')==='1'}):null;
@@ -632,15 +637,18 @@ const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getEle
   function scope(){const s=openId&&document.getElementById(openId);return s||$('.menu')}
   function items(){return [...scope().querySelectorAll('button,a[href],input,[tabindex="0"]')].filter(e=>e.offsetParent!==null&&!e.disabled)}
   function move(d){const l=items();if(!l.length)return;let i=l.indexOf(document.activeElement);i=i<0?(d>0?0:l.length-1):(i+d+l.length)%l.length;l[i].focus();l[i].scrollIntoView({block:'nearest'})}
-  function tick(now){const dt=(now-last)/1000;last=now;let gp=null;try{for(const g of navigator.getGamepads())if(g&&g.connected){gp=g;break}}catch(e){}
-    if(gp&&document.hasFocus()){const B=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),ax=gp.axes[0]||0,ay=gp.axes[1]||0;
+  let watching=false;
+  function pad(){try{for(const g of navigator.getGamepads())if(g&&g.connected)return g}catch(e){}return null}
+  function tick(now){const dt=(now-last)/1000;last=now;const gp=pad();if(!gp){watching=false;prev={};held=null;return}
+    if(document.hasFocus()){const B=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),ax=gp.axes[0]||0,ay=gp.axes[1]||0;
       const st={u:B(12)||ay<-.5,d:B(13)||ay>.5,l:B(14)||ax<-.5,r:B(15)||ax>.5,a:B(0),b:B(1)},dir=st.u||st.l?-1:st.d||st.r?1:0;
       if(dir!==held){held=dir;rep=.4;if(dir)move(dir)}else if(dir){rep-=dt;if(rep<=0){rep=.12;move(dir)}}
       if(st.a&&!prev.a){const a=document.activeElement;if(a&&a!==document.body)a.click();else move(1)}
       if(st.b&&!prev.b)document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
       prev=st}
     requestAnimationFrame(tick)}
-  requestAnimationFrame(tick);
+  function watch(){if(watching||!pad())return;watching=true;last=performance.now();requestAnimationFrame(tick)}
+  addEventListener('gamepadconnected',watch);watch();
 })();
 })();
 </script>

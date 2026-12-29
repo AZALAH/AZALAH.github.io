@@ -1,0 +1,4 @@
+launcher/node_modules/
+launcher/dist/
+launcher/game/
+__pycache__/

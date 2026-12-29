@@ -28,10 +28,15 @@ Live at **https://azalah.github.io**
 - On start it compares `game-manifest.json` on this site with its own copy, downloads only the files that changed and checks each one against its SHA-256 hash before using it.
 - Windows are sandboxed, and links to other sites open in the normal browser.
 
-Download it from the [latest release](https://github.com/AZALAH/AZALAH.github.io/releases/latest).
+The installer will be on the [releases page](https://github.com/AZALAH/AZALAH.github.io/releases) once it is published.
 
-To build it yourself: `cd launcher && npm install && npm run dist` (needs NSIS for the installer step).
-After changing the site, run `node tools/make-manifest.js "What changed"` so installed launchers pick up the update.
+To build it yourself: `cd launcher && npm install && npm run dist` (needs Node.js, and NSIS for the installer step). The build copies the game into the app first.
+After changing the site, run `node tools/make-manifest.js "What changed"`. It updates the file list for installed launchers and stamps scripts and styles with a version.
+
+## Where things are
+- `gallery.html`: the game engine
+- `assets/gallery-data.js`: all the text, exhibits, conversations and songs
+- `assets/gallery.css`: the menus and panels
 
 ## Credits
 - Music: "Lofi Chill Vlog Beats" by alex-morgan (Pixabay)
